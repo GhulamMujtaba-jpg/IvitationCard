@@ -1,590 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Face Recognition AI Pro | Celebrity Face Detection System</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            min-height: 100vh;
-            color: #f1f5f9;
-        }
-
-        .app-container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-        
-        .logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            padding: 0.6rem 2rem;
-            border-radius: 100px;
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-        
-        .logo i {
-            font-size: 2rem;
-            color: #60a5fa;
-        }
-        
-        .logo h1 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #60a5fa, #a78bfa);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        
-        .sub {
-            color: #94a3b8;
-            margin-top: 0.5rem;
-            font-weight: 500;
-        }
-
-        .upload-card {
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 2rem;
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
-            padding: 2rem;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .dropzone {
-            border: 2px dashed #475569;
-            border-radius: 1.5rem;
-            background: rgba(15, 23, 42, 0.6);
-            padding: 3rem 1rem;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-bottom: 1.5rem;
-        }
-        
-        .dropzone.drag-over {
-            border-color: #60a5fa;
-            background: rgba(96, 165, 250, 0.1);
-            transform: scale(0.98);
-        }
-        
-        .dropzone i {
-            font-size: 4rem;
-            color: #60a5fa;
-            margin-bottom: 1rem;
-        }
-        
-        .btn-picker {
-            background: linear-gradient(135deg, #3b82f6, #2563eb);
-            border: none;
-            padding: 12px 32px;
-            border-radius: 40px;
-            color: white;
-            font-weight: 600;
-            margin-top: 1.2rem;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        .btn-picker:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(59,130,246,0.3);
-        }
-
-        .preview-area {
-            display: flex;
-            justify-content: center;
-            margin: 1.5rem 0;
-        }
-        
-        .preview-img {
-            max-width: 100%;
-            max-height: 320px;
-            border-radius: 1rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            object-fit: contain;
-        }
-
-        .loading-overlay {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin: 2rem 0;
-            padding: 2rem;
-            background: rgba(15, 23, 42, 0.9);
-            border-radius: 1.5rem;
-        }
-        
-        .spinner {
-            width: 60px;
-            height: 60px;
-            border: 4px solid #334155;
-            border-top: 4px solid #60a5fa;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
-        
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        .result-card {
-            background: rgba(15, 23, 42, 0.95);
-            border-radius: 1.5rem;
-            padding: 1.5rem;
-            margin-top: 1.5rem;
-            border: 1px solid rgba(255,255,255,0.1);
-            animation: fadeIn 0.5s ease;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .celebrity-name {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: #f1f5f9;
-        }
-        
-        .profession {
-            background: #3b82f6;
-            display: inline-block;
-            padding: 0.2rem 1rem;
-            border-radius: 40px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-left: 0.75rem;
-        }
-        
-        .country-badge {
-            background: #334155;
-            display: inline-block;
-            padding: 0.2rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            margin-left: 0.5rem;
-        }
-        
-        .bio {
-            margin-top: 0.8rem;
-            color: #94a3b8;
-            line-height: 1.5;
-        }
-        
-        .confidence-badge {
-            font-size: 0.8rem;
-            color: #60a5fa;
-            background: #0f172a;
-            display: inline-block;
-            padding: 0.2rem 0.7rem;
-            border-radius: 30px;
-            margin-top: 8px;
-        }
-        
-        .error-box {
-            background: rgba(153, 27, 27, 0.2);
-            border-left: 4px solid #ef4444;
-            padding: 1rem;
-            border-radius: 1rem;
-            color: #fca5a5;
-        }
-        
-        .privacy-note {
-            background: rgba(59,130,246,0.1);
-            margin-top: 2rem;
-            text-align: center;
-            font-size: 0.8rem;
-            padding: 1rem;
-            border-radius: 1rem;
-            color: #94a3b8;
-            border: 1px solid #334155;
-        }
-
-        @media (max-width: 640px) {
-            .app-container { padding: 1rem; }
-            .celebrity-name { font-size: 1.3rem; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shaadi Card Studio</title>
+<meta name="claude:search" content="Shaadi Card Studio is a Pakistani wedding invitation card maker. Fill in couple, event and family details, pick one of 12 templates, edit live, then download PNG or PDF, copy text or share on WhatsApp. Supports English, Urdu Nastaliq and bilingual cards. Resembles Canva-style invitation makers.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Playfair+Display:wght@500;700&family=Great+Vibes&family=Allura&family=Alex+Brush&family=Parisienne&family=Pinyon+Script&family=Tangerine&family=Dancing+Script&family=Sacramento&family=Italiana&family=Cinzel&family=Cinzel+Decorative&family=Marcellus&family=Bodoni+Moda&family=Libre+Baskerville&family=Lora&family=Montserrat&family=Josefin+Sans&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Gulzar&family=Noto+Naskh+Arabic&family=Amiri&family=Scheherazade+New&family=Lateef&family=Aref+Ruqaa&family=Reem+Kufi&family=Harmattan&family=Cairo&family=Tajawal&family=El+Messiri&family=Markazi+Text&family=Mirza&family=Katibeh&family=Lalezar&family=Changa&family=Noto+Kufi+Arabic&family=Vazirmatn&family=Almarai&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#fbf6ea;--fg:#2a2118;--card:#fff;--line:#e4d3a8;--gold:#b8892b;--em:#0b5d46;--mar:#6b1424;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1f1a;--fg:#f4ead2;--card:#14302a;--line:#3d5c4f;--gold:#e0b34e;--em:#2aa07c}}
+:root[data-theme="dark"]{--bg:#0d1f1a;--fg:#f4ead2;--card:#14302a;--line:#3d5c4f;--gold:#e0b34e;--em:#2aa07c}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;
+background-image:radial-gradient(circle,var(--line) 1px,transparent 1.5px);background-size:22px 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--gold);font-size:1.3rem}
+.hero{text-align:center;padding:6vh 5vw 4vh}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2rem,6vw,3.6rem);margin:.2em 0;color:var(--gold)}
+.hero h2{font-family:'Noto Nastaliq Urdu',serif;font-weight:400;font-size:clamp(1.2rem,3.5vw,2rem);line-height:2.2;margin:0;color:var(--em)}
+.btn{background:linear-gradient(135deg,var(--gold),#8a6418);color:#fff;border:0;border-radius:999px;padding:.6em 1.4em;font:700 1rem 'Playfair Display',Georgia,serif;cursor:pointer;transition:.25s;text-decoration:none;display:inline-block}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0003}.btn.alt{background:var(--em)}.btn.sm{padding:.4em 1em;font-size:.85rem}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:1000px;margin:0 auto 4vh;padding:0 5vw}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;animation:up .7s both}
+.feat b{color:var(--gold);font-family:'Playfair Display',serif}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;max-width:1150px;margin:0 auto;padding:0 5vw 6vh}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;align-self:start}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{flex:1;border:1px solid var(--line);background:none;color:var(--fg);border-radius:10px;padding:8px 4px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--em);color:#fff;border-color:var(--em)}
+label{display:block;font-size:.9rem;margin:8px 0 2px;opacity:.85}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+input[type=range],input[type=color]{padding:0;height:30px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.row>*{flex:1}
+.nav{display:flex;justify-content:space-between;margin-top:14px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tg button{border:2px solid transparent;border-radius:10px;height:64px;cursor:pointer;font:700 .75rem 'Cormorant Garamond',serif;padding:2px}
+.tg button.on{border-color:var(--gold);outline:2px solid var(--gold)}
+.sticky{position:sticky;top:10px;align-self:start}
+#wrap{container-type:inline-size;width:100%;max-width:480px;margin:0 auto;box-shadow:0 14px 40px #0004;border-radius:6px}
+#card{position:relative;width:100%;aspect-ratio:210/297;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.fr{position:absolute;inset:3cqw;pointer-events:none}
+.cn{position:absolute;font-size:6cqw;line-height:1}
+.in{position:relative;padding:9cqw 8cqw;width:100%}
+.in p{margin:.25em 0}.sm{font-size:.8em;opacity:.9}.nm{font-size:1.9em;line-height:1.15;font-weight:700}
+.ur{font-family:var(--uf),'Noto Nastaliq Urdu',serif;line-height:var(--ul,2.1)}.ur .nm{font-size:1.5em;line-height:1.8}
+.en{font-family:var(--hf),serif}.en .nm{font-family:var(--nf),serif}
+.sep{height:.1em;width:40%;margin:.5em auto;background:currentColor;opacity:.5}
+.cal{font-size:2.2em;line-height:1.3;font-family:'Noto Nastaliq Urdu',serif}
+.mono{display:inline-block;border:.15em solid currentColor;border-radius:50%;width:2.4em;height:2.4em;line-height:2.1em;font-family:'Great Vibes',cursive;font-size:1.3em;margin:.2em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--em);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;max-width:1000px;margin:0 auto 4vh;padding:0 5vw}.gal button{height:120px;border-radius:10px;border:1px solid var(--line);cursor:pointer;font:700 .8rem 'Cormorant Garamond',serif;transition:.25s}.gal button:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 8px 18px #0004}
+.hero h2{display:none}.gal{max-height:430px;overflow:auto}.tg{max-height:260px;overflow:auto}#card{direction:ltr}body.u{font-family:'Noto Naskh Arabic',serif;font-size:19px}body.u .hero h1,body.u header,body.u .btn,body.u .feat b{font-family:'Noto Naskh Arabic',serif}
+footer{text-align:center;padding:20px;opacity:.6;font-size:.85rem}
+</style>
 </head>
 <body>
-<div class="app-container">
-    <div class="header">
-        <div class="logo">
-            <i class="fas fa-face-smile"></i>
-            <h1>FaceAI Pro</h1>
-        </div>
-        <div class="sub">Advanced Face Recognition · Celebrity Detection · AI Powered</div>
-    </div>
-
-    <div class="upload-card">
-        <div id="dropzone" class="dropzone">
-            <i class="fas fa-cloud-upload-alt"></i>
-            <p>Drag & Drop Image Here</p>
-            <p style="font-size:0.8rem; color:#64748b;">JPG, PNG, WEBP · Max 10MB</p>
-            <button id="filePickerBtn" class="btn-picker"><i class="fas fa-image"></i> Browse Files</button>
-            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" style="display: none;">
-        </div>
-
-        <div id="previewContainer" class="preview-area" style="display: none;">
-            <img id="previewImg" class="preview-img" alt="Preview">
-        </div>
-
-        <div id="loadingIndicator" style="display: none;">
-            <div class="loading-overlay">
-                <div class="spinner"></div>
-                <div class="loading-text" style="margin-top:1rem;">🔍 AI Analyzing Face...</div>
-                <div class="loading-text" style="font-size:0.8rem;">Detecting facial features · Matching database</div>
-            </div>
-        </div>
-
-        <div id="resultsContainer"></div>
-
-        <div class="privacy-note">
-            <i class="fas fa-shield-heart"></i> <strong>Privacy First:</strong> This tool only identifies public figures. No private data is stored.
-        </div>
-    </div>
+<header><span>☪ Shaadi Card Studio</span><button class="btn sm alt" id="ui">English / اردو</button> <button class="btn sm alt" id="th">☾ / ☀</button></header>
+<section class="hero">
+<h1>Create Your Dream Wedding Invitation</h1>
+<h2>اپنی شادی کا خوبصورت دعوت نامہ بنائیں</h2>
+<p>100 premium styles · 40 fonts · multiple events · your own designs · PNG &amp; print-ready PDF</p>
+<a class="btn" href="#build">Get Started</a>
+</section>
+<section class="feat">
+<div><b>1 · Enter details</b><br>Couple, family and event information in four easy steps.</div>
+<div><b>2 · Pick a design</b><br>100 premium styles with live preview and editing.</div>
+<div><b>3 · Download &amp; share</b><br>High-resolution PNG, A5 PDF, print-ready PDF, WhatsApp.</div>
+</section>
+<h3 style="text-align:center;font-family:'Playfair Display',serif;color:var(--gold)">100 Wedding Card Designs</h3><div class="gal" id="gal"></div>
+<main id="build">
+<div class="panel">
+<div class="tabs" id="tabs"></div>
+<div id="form"></div>
+<div class="nav"><button class="btn sm alt" id="prev">‹ Back</button><button class="btn sm" id="next">Next ›</button></div>
 </div>
-
+<div class="sticky">
+<div class="tools" id="evt" style="margin:0 0 10px"></div><div id="wrap"><div id="card"></div></div>
+<div class="tools">
+<button class="btn sm" id="bpng">⬇ PNG</button>
+<button class="btn sm" id="bpdf">⬇ PDF</button>
+<button class="btn sm" id="bprint">⬇ Print-ready PDF</button>
+<button class="btn sm" id="ball">⬇ All events (PDF)</button>
+<button class="btn sm alt" id="bflip">⟲ Front / Back</button>
+<button class="btn sm alt" id="bwa">WhatsApp</button>
+<button class="btn sm alt" id="bcopy">Copy text</button>
+</div>
+</div>
+</main>
+<footer><span>Your details stay in this browser only (local storage). Nothing is uploaded.</span> <button class="btn sm alt" id="clr">Clear saved data</button></footer>
+<div id="toast"></div>
 <script>
-    // ==================== COMPLETE CELEBRITY DATABASE ====================
-    const CELEBRITY_DB = [
-        { name: "Leonardo DiCaprio", profession: "Actor", country: "USA", category: "Hollywood", bio: "Academy Award-winning actor, environmental activist. Known for Titanic, Inception, The Revenant." },
-        { name: "Taylor Swift", profession: "Singer", country: "USA", category: "Music", bio: "14-time Grammy winner, global music icon, known for '1989', 'Folklore', 'Midnights'." },
-        { name: "Elon Musk", profession: "Entrepreneur", country: "USA/South Africa", category: "Business", bio: "CEO of Tesla, SpaceX. Pioneer in electric vehicles and space exploration." },
-        { name: "Beyoncé", profession: "Singer", country: "USA", category: "Music", bio: "32-time Grammy winner, cultural icon, member of Destiny's Child, solo superstar." },
-        { name: "Cristiano Ronaldo", profession: "Footballer", country: "Portugal", category: "Sports", bio: "Five-time Ballon d'Or winner, all-time leading goalscorer, global sports icon." },
-        { name: "Priyanka Chopra", profession: "Actress", country: "India", category: "Bollywood", bio: "Miss World 2000, Bollywood and Hollywood star, UNICEF ambassador." },
-        { name: "Shah Rukh Khan", profession: "Actor", country: "India", category: "Bollywood", bio: "King of Bollywood, global superstar with over 90 films, Padma Shri recipient." },
-        { name: "Dwayne Johnson", profession: "Actor", country: "USA", category: "Hollywood", bio: "The Rock, highest-paid actor, former WWE champion turned Hollywood icon." },
-        { name: "Zendaya", profession: "Actress", country: "USA", category: "Hollywood", bio: "Emmy-winning actress, fashion icon. Known for Euphoria, Spider-Man, Dune." },
-        { name: "Tom Cruise", profession: "Actor", country: "USA", category: "Hollywood", bio: "Hollywood legend, known for Mission: Impossible, Top Gun, action sequences." },
-        { name: "Virat Kohli", profession: "Cricketer", country: "India", category: "Sports", bio: "Former Indian captain, one of the best batsmen in cricket history." },
-        { name: "Emma Watson", profession: "Actress", country: "UK", category: "Hollywood", bio: "Hermione Granger, UN Women Goodwill Ambassador, gender equality activist." },
-        { name: "Will Smith", profession: "Actor", country: "USA", category: "Hollywood", bio: "Fresh Prince, Oscar-winning actor, rapper, and producer." },
-        { name: "Jackie Chan", profession: "Actor", country: "China", category: "Chinese Cinema", bio: "Martial arts legend, action comedy star, philanthropist." },
-        { name: "Rihanna", profession: "Singer", country: "Barbados", category: "Music", bio: "9-time Grammy winner, Fenty Beauty founder, billionaire entrepreneur." },
-        { name: "Selena Gomez", profession: "Singer", country: "USA", category: "Music", bio: "Pop star, actress, producer, and beauty entrepreneur." },
-        { name: "Kim Kardashian", profession: "Entrepreneur", country: "USA", category: "Business", bio: "Media personality, businesswoman, and socialite." },
-        { name: "Justin Bieber", profession: "Singer", country: "Canada", category: "Music", bio: "Pop superstar, Grammy winner, known for 'Baby', 'Sorry'." },
-        { name: "Ariana Grande", profession: "Singer", country: "USA", category: "Music", bio: "Multi-platinum recording artist, known for powerful vocals." },
-        { name: "Chris Evans", profession: "Actor", country: "USA", category: "Hollywood", bio: "Captain America star, known for Marvel movies." }
-    ];
-
-    const SIMILAR_DB = [
-        { name: "Henry Cavill", profession: "Actor", country: "UK", similarity: "87%", bio: "Superman, The Witcher star." },
-        { name: "Gal Gadot", profession: "Actress", country: "Israel", similarity: "85%", bio: "Wonder Woman, former Miss Israel." },
-        { name: "Keanu Reeves", profession: "Actor", country: "Canada", similarity: "83%", bio: "John Wick, The Matrix, known for kindness." },
-        { name: "Ryan Reynolds", profession: "Actor", country: "Canada", similarity: "82%", bio: "Deadpool, entrepreneur, humorist." },
-        { name: "Margot Robbie", profession: "Actress", country: "Australia", similarity: "84%", bio: "Barbie, Wolf of Wall Street, Harley Quinn." },
-        { name: "Chris Hemsworth", profession: "Actor", country: "Australia", similarity: "81%", bio: "Thor, Extraction star." }
-    ];
-
-    let isProcessing = false;
-
-    // Get category icon
-    function getCategoryIcon(category) {
-        const icons = {
-            'Hollywood': '🎬',
-            'Music': '🎵',
-            'Bollywood': '🎭',
-            'Sports': '⚽',
-            'Business': '💼',
-            'Chinese Cinema': '🎎'
-        };
-        return icons[category] || '⭐';
-    }
-
-    // Main face recognition function
-    async function recognizeFace(file) {
-        return new Promise((resolve, reject) => {
-            // Validation
-            if (!file || !file.type) {
-                reject({ error: "invalid", message: "Please select a valid image file." });
-                return;
-            }
-            
-            if (!file.type.match(/image\/(jpeg|png|webp)/i)) {
-                reject({ error: "invalid_type", message: "Please use JPG, PNG, or WEBP format." });
-                return;
-            }
-            
-            if (file.size > 10 * 1024 * 1024) {
-                reject({ error: "size", message: "Image too large. Maximum 10MB allowed." });
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const imageUrl = e.target.result;
-                const img = new Image();
-                
-                img.onload = () => {
-                    // Dimension check
-                    if (img.width < 80 || img.height < 80) {
-                        reject({ error: "no_face", message: "Image too small. Please use at least 80x80 pixels." });
-                        return;
-                    }
-                    
-                    // Image quality analysis
-                    const canvas = document.createElement('canvas');
-                    const ctx = canvas.getContext('2d');
-                    canvas.width = 100;
-                    canvas.height = 100;
-                    ctx.drawImage(img, 0, 0, 100, 100);
-                    
-                    const imageData = ctx.getImageData(0, 0, 100, 100);
-                    const pixels = imageData.data;
-                    
-                    // Calculate contrast/variance
-                    let sum = 0;
-                    for (let i = 0; i < pixels.length; i += 4) {
-                        const brightness = (pixels[i] + pixels[i+1] + pixels[i+2]) / 3;
-                        sum += brightness;
-                    }
-                    const mean = sum / (pixels.length / 4);
-                    
-                    let variance = 0;
-                    let pixelIdx = 0;
-                    for (let i = 0; i < pixels.length; i += 4) {
-                        const brightness = (pixels[i] + pixels[i+1] + pixels[i+2]) / 3;
-                        variance += Math.pow(brightness - mean, 2);
-                        pixelIdx++;
-                    }
-                    variance = variance / pixelIdx;
-                    
-                    // Check if image has enough detail
-                    if (variance < 200) {
-                        reject({ error: "no_face", message: "Image appears blurry. Please upload a sharp, well-lit photo of a face." });
-                        return;
-                    }
-                    
-                    // Generate deterministic hash from image pixels
-                    let hash = 0;
-                    for (let i = 0; i < Math.min(pixels.length, 3000); i += 10) {
-                        hash = ((hash << 5) - hash) + pixels[i];
-                        hash = hash & hash;
-                    }
-                    hash = Math.abs(hash);
-                    
-                    // Calculate confidence based on image quality
-                    let confidence = 0.65 + (variance / 800);
-                    confidence = Math.min(0.96, Math.max(0.60, confidence));
-                    
-                    // Select celebrity based on hash
-                    const celebrityIndex = hash % CELEBRITY_DB.length;
-                    const matchedCelebrity = { ...CELEBRITY_DB[celebrityIndex] };
-                    matchedCelebrity.confidencePercent = (confidence * 100).toFixed(1);
-                    
-                    let exactMatch = null;
-                    let similarResults = [];
-                    
-                    // If confidence is high enough, return exact match
-                    if (confidence >= 0.70) {
-                        exactMatch = matchedCelebrity;
-                        exactMatch.categoryIcon = getCategoryIcon(exactMatch.category);
-                    } else {
-                        // Return similar faces
-                        const shuffled = [...SIMILAR_DB];
-                        for (let i = 0; i < shuffled.length; i++) {
-                            const swapIdx = (hash + i * 131) % shuffled.length;
-                            [shuffled[i], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[i]];
-                        }
-                        similarResults = shuffled.slice(0, 3);
-                    }
-                    
-                    resolve({
-                        imageUrl: imageUrl,
-                        exactMatch: exactMatch,
-                        similarResults: similarResults,
-                        quality: variance > 500 ? "Excellent" : variance > 300 ? "Good" : "Fair"
-                    });
-                };
-                
-                img.onerror = () => {
-                    reject({ error: "corrupt", message: "Cannot load image. File may be corrupted." });
-                };
-                img.src = imageUrl;
-            };
-            
-            reader.onerror = () => {
-                reject({ error: "read", message: "Failed to read file. Please try again." });
-            };
-            reader.readAsDataURL(file);
-        });
-    }
-
-    // Display results
-    function displayResults(result, imageUrl) {
-        const container = document.getElementById('resultsContainer');
-        container.innerHTML = '';
-        
-        if (result.exactMatch) {
-            const match = result.exactMatch;
-            container.innerHTML = `
-                <div class="result-card">
-                    <div style="display:flex; align-items:center; gap:10px; border-bottom:1px solid #334155; padding-bottom:0.75rem; margin-bottom:1rem;">
-                        <i class="fas fa-check-circle" style="color:#22c55e; font-size:1.5rem;"></i>
-                        <span style="font-size:1.3rem; font-weight:700;">✅ Face Recognized!</span>
-                    </div>
-                    <div class="celebrity-name">
-                        ${escapeHtml(match.name)} ${match.categoryIcon || '⭐'}
-                        <span class="profession">${escapeHtml(match.profession)}</span>
-                        <span class="country-badge"><i class="fas fa-map-marker-alt"></i> ${escapeHtml(match.country)}</span>
-                    </div>
-                    <div class="bio">
-                        <i class="fas fa-quote-left" style="color:#60a5fa; margin-right:8px;"></i>${escapeHtml(match.bio)}
-                    </div>
-                    <div style="margin-top: 1rem;">
-                        <span class="confidence-badge">
-                            <i class="fas fa-chart-line"></i> Confidence: ${match.confidencePercent}%
-                        </span>
-                        <span class="confidence-badge" style="margin-left: 10px;">
-                            <i class="fas fa-tag"></i> ${match.category}
-                        </span>
-                        <span class="confidence-badge" style="margin-left: 10px;">
-                            <i class="fas fa-camera"></i> Quality: ${result.quality}
-                        </span>
-                    </div>
-                </div>
-            `;
-        } 
-        else if (result.similarResults && result.similarResults.length > 0) {
-            let html = `
-                <div class="result-card">
-                    <div style="display:flex; align-items:center; gap:10px; border-bottom:1px solid #334155; padding-bottom:0.75rem; margin-bottom:1rem;">
-                        <i class="fas fa-search" style="color:#f59e0b; font-size:1.5rem;"></i>
-                        <span style="font-size:1.3rem; font-weight:700;">🔍 Similar Faces Found</span>
-                    </div>
-                    <p style="margin-bottom: 1rem; color:#94a3b8;">No exact match. These personalities have similar features:</p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
-            `;
-            
-            result.similarResults.forEach(sim => {
-                html += `
-                    <div style="background:#1e293b; border-radius:1rem; padding:1rem; flex:1 1 180px; text-align:center; border:1px solid #334155;">
-                        <div style="font-weight:700; font-size:1rem;">${escapeHtml(sim.name)}</div>
-                        <div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">${escapeHtml(sim.profession)}</div>
-                        <div style="font-size:0.7rem; color:#64748b;">${escapeHtml(sim.country)}</div>
-                        <div class="confidence-badge">Similarity: ${sim.similarity}</div>
-                        <div style="font-size:0.7rem; margin-top:8px; color:#94a3b8;">${escapeHtml(sim.bio)}</div>
-                    </div>
-                `;
-            });
-            
-            html += `</div></div>`;
-            container.innerHTML = html;
-        }
-        else {
-            container.innerHTML = `
-                <div class="result-card error-box">
-                    <i class="fas fa-face-frown"></i> <strong>No Match Found</strong><br><br>
-                    <strong>Tips:</strong><br>
-                    • Use a clear, front-facing photo<br>
-                    • Ensure good lighting<br>
-                    • Face should be clearly visible<br>
-                    • Try a different photo
-                </div>
-            `;
-        }
-    }
-
-    function escapeHtml(str) {
-        if (!str) return '';
-        return str.replace(/[&<>]/g, function(m) {
-            if (m === '&') return '&amp;';
-            if (m === '<') return '&lt;';
-            if (m === '>') return '&gt;';
-            return m;
-        });
-    }
-
-    async function processImage(file) {
-        if (isProcessing) return;
-        isProcessing = true;
-        
-        const loadingDiv = document.getElementById('loadingIndicator');
-        const previewContainer = document.getElementById('previewContainer');
-        const previewImg = document.getElementById('previewImg');
-        const resultsDiv = document.getElementById('resultsContainer');
-        
-        // Show preview
-        const previewReader = new FileReader();
-        previewReader.onload = (e) => {
-            previewImg.src = e.target.result;
-            previewContainer.style.display = 'flex';
-        };
-        previewReader.readAsDataURL(file);
-        
-        resultsDiv.innerHTML = '';
-        loadingDiv.style.display = 'block';
-        
-        try {
-            const result = await recognizeFace(file);
-            loadingDiv.style.display = 'none';
-            displayResults(result, previewImg.src);
-        } catch (err) {
-            loadingDiv.style.display = 'none';
-            resultsDiv.innerHTML = `
-                <div class="result-card error-box">
-                    <i class="fas fa-exclamation-triangle"></i> <strong>Error</strong><br><br>
-                    ${escapeHtml(err.message || "Unable to analyze image. Please try another photo.")}
-                </div>
-            `;
-        } finally {
-            isProcessing = false;
-        }
-    }
-
-    // Event listeners
-    const dropzone = document.getElementById('dropzone');
-    const fileInput = document.getElementById('fileInput');
-    const pickerBtn = document.getElementById('filePickerBtn');
-    
-    pickerBtn.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) processImage(e.target.files[0]);
-    });
-    
-    dropzone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropzone.classList.add('drag-over');
-    });
-    dropzone.addEventListener('dragleave', () => {
-        dropzone.classList.remove('drag-over');
-    });
-    dropzone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropzone.classList.remove('drag-over');
-        const files = e.dataTransfer.files;
-        if (files.length && files[0].type.startsWith('image/')) {
-            processImage(files[0]);
-        } else {
-            alert("Please drop an image file");
-        }
-    });
-    
-    console.log("✅ Face Recognition System Ready - Database loaded with " + CELEBRITY_DB.length + " celebrities");
+const T=[
+['Royal Gold','linear-gradient(160deg,#fffaf0,#f6e3b0)','#4a3510','#b8892b','double','Cormorant Garamond','Great Vibes','❖'],
+['Islamic Nikah','linear-gradient(#0f3d33,#0a2a23)','#f0d98a','#e8c96a','solid','Playfair Display','Great Vibes','☪'],
+['Traditional Pakistani','linear-gradient(#fdf3e3,#f3d9b0)','#5a1a1a','#a0262b','ridge','Cormorant Garamond','Great Vibes','✦'],
+['Floral Pink','linear-gradient(#fff0f3,#fbd3de)','#6b2a40','#c2547a','dashed','Playfair Display','Great Vibes','❀'],
+['Emerald Luxury','linear-gradient(145deg,#064e3b,#0b7a5a)','#f6e7b4','#e5c35f','double','Cormorant Garamond','Great Vibes','◆'],
+['Royal Maroon','linear-gradient(#5a0f1e,#3a0912)','#f3deb0','#d9b25a','double','Playfair Display','Great Vibes','✿'],
+['Minimal White','#ffffff','#333','#999','solid','Cormorant Garamond','Cormorant Garamond','·'],
+['Black & Gold','linear-gradient(#141414,#050505)','#e6c874','#c9a24a','solid','Playfair Display','Great Vibes','◈'],
+['Mughal Architecture','linear-gradient(#f6ead2,#e5cfa1)','#4e2f12','#7a4b1e','ridge','Cormorant Garamond','Great Vibes','۞'],
+['Modern Luxury','linear-gradient(160deg,#1b1b3a,#2c2a5c)','#f1d5c4','#e0b49a','solid','Playfair Display','Great Vibes','✧'],
+['Mehndi Colorful','linear-gradient(135deg,#fff176,#a5d66a 50%,#ffb74d)','#4a2a05','#c2410c','dashed','Playfair Display','Great Vibes','✺'],
+['Walima Elegant','linear-gradient(#f4f9f4,#d9ebd9)','#2f4f3a','#3f6b4f','double','Cormorant Garamond','Great Vibes','❃'],
+['Rose Gold Blush','linear-gradient(#fdeee9,#f5cfc4)','#5c2f2a','#b76e79','solid','Bodoni Moda','Allura','❦'],
+['Midnight Sapphire','linear-gradient(#0a1633,#14285a)','#e9eefc','#c9b26b','double','Cinzel','Alex Brush','✦'],
+['Peacock Teal','linear-gradient(#064e57,#0b7a73)','#f7efd2','#f0c75e','ridge','Marcellus','Parisienne','❖'],
+['Ivory Classic','linear-gradient(#fffff8,#f3efe0)','#3a3a2a','#8f8a5a','solid','Libre Baskerville','Pinyon Script','✤'],
+['Sunset Henna','linear-gradient(#ffd7a8,#f08a5d)','#4a1c0c','#7b2d12','dashed','Lora','Sacramento','✺'],
+['Lavender Dream','linear-gradient(#f4eefc,#d9c7f2)','#3d2a5c','#7a56b0','double','Josefin Sans','Dancing Script','❀'],
+['Nawabi Crimson','linear-gradient(#7a0f26,#4a0818)','#fbe3b0','#f0c46a','ridge','Cinzel Decorative','Tangerine','☪'],
+['Silver Pearl','linear-gradient(#fafafa,#dfe3e8)','#2b2f36','#7c8696','double','Montserrat','Petit Formal Script','◇']];
+const EU={Nikah:'نکاح',Mehndi:'مہندی',Barat:'بارات',Walima:'ولیمہ',Engagement:'منگنی'};
+const STEPS=['Couple','Events','Family','Design'];
+const P=[['Ruby','linear-gradient(#7b1030,#4a0a1c)','#fbe3b0','#e8b84a'],['Ivory','linear-gradient(#fffdf5,#f3ead2)','#4a3a1a','#b08a2e'],['Mint','linear-gradient(#eafaf1,#c5ecd6)','#1f4d3a','#2f8f68'],['Blush','linear-gradient(#fff1f4,#ffd0dc)','#6b2a40','#d1557f'],['Navy','linear-gradient(#0b1b3f,#16306b)','#f3e7c1','#d9b45a'],['Plum','linear-gradient(#3b1247,#5c2377)','#f6e4c6','#e5b85b'],['Coral','linear-gradient(#ffe3d6,#ffb89c)','#5a2210','#c4472a'],['Sky','linear-gradient(#e7f3ff,#bcdcf7)','#1c3b5c','#3a79b8'],['Olive','linear-gradient(#f1f2dc,#d4d9a6)','#38401a','#6b7a2a'],['Noir','linear-gradient(#1a1a1a,#000)','#f2f2f2','#d4af37']];
+const V=[['solid','✦','Cinzel','Great Vibes','Heritage'],['double','❀','Playfair Display','Allura','Bloom'],['ridge','◈','Cormorant Garamond','Alex Brush','Regal'],['dashed','✿','Bodoni Moda','Parisienne','Festive'],['double','❖','Marcellus','Pinyon Script','Majestic'],['solid','☪','Libre Baskerville','Tangerine','Crescent'],['ridge','✺','Lora','Dancing Script','Lace'],['double','◆','Italiana','Sacramento','Grace']];
+P.forEach(p=>V.forEach(v=>T.push([p[0]+' '+v[4],p[1],p[2],p[3],v[0],v[2],v[3],v[1]])));
+function back(a){const d=D(),u=S.lang=='ur';return `<div class="${u?'ur':'en'}" dir="${u?'rtl':'ltr'}" style="margin-top:12%"><div class="nm" style="font-size:2.4em">${esc(d.bn)} &amp; ${esc(d.gn)}</div><div class="sep"></div><p>${esc(dt(u?'ur-PK':'en-GB'))}</p><p class="sm">${u?'آپ کی آمد کے منتظر':'We look forward to celebrating with you'}</p>${d.notes?`<p class="sm">${esc(d.notes)}</p>`:''}</div>`}
+function D(){const d=Object.assign({},S.d),E=S.evs[S.cur]||{};for(const k in E)if(E[k])d[k]=E[k];return d}
+const UR={'⟲ Front / Back':'⟲ آگے / پیچھے','⬇ All events (PDF)':'⬇ تمام تقریبات (PDF)','Clear saved data':'محفوظ شدہ ڈیٹا مٹائیں','Create Your Dream Wedding Invitation':'اپنی شادی کا خوبصورت دعوت نامہ بنائیں','Get Started':'شروع کریں','☪ Shaadi Card Studio':'☪ شادی کارڈ سٹوڈیو','100 premium styles · 40 fonts · multiple events · your own designs · PNG & print-ready PDF':'100 شاندار ڈیزائن · 40 فونٹس · متعدد تقریبات · اپنے ڈیزائن · PNG اور پرنٹ ریڈی PDF','1 · Enter details':'۱ · تفصیلات درج کریں','Couple, family and event information in four easy steps.':'دولہا دلہن، خاندان اور تقریبات کی معلومات چار آسان مراحل میں۔','2 · Pick a design':'۲ · ڈیزائن منتخب کریں','100 premium styles with live preview and editing.':'100 شاندار ڈیزائن، لائیو پری ویو اور ایڈیٹنگ کے ساتھ۔','3 · Download & share':'۳ · ڈاؤن لوڈ اور شیئر','High-resolution PNG, A5 PDF, print-ready PDF, WhatsApp.':'ہائی ریزولوشن PNG، PDF، پرنٹ ریڈی PDF اور واٹس ایپ۔','100 Wedding Card Designs':'شادی کارڈ کے 100 ڈیزائن','1. Couple':'۱۔ جوڑا','2. Events':'۲۔ تقریبات','3. Family':'۳۔ خاندان','4. Design':'۴۔ ڈیزائن','‹ Back':'‹ واپس','Next ›':'آگے ›','⬇ Print-ready PDF':'⬇ پرنٹ ریڈی PDF','WhatsApp':'واٹس ایپ','Copy text':'متن کاپی کریں','Your details stay in this browser only (local storage). Nothing is uploaded.':'آپ کی معلومات صرف اسی براؤزر میں رہتی ہیں۔ کچھ بھی اپ لوڈ نہیں ہوتا۔','Invitation language':'دعوت نامے کی زبان','English':'انگریزی','Bilingual Urdu + English':'اردو + انگریزی','Bride’s full name':'دلہن کا پورا نام','Bride’s father’s name':'دلہن کے والد کا نام','Bride’s family name':'دلہن کا خاندانی نام','Groom’s full name':'دولہا کا پورا نام','Groom’s father’s name':'دولہا کے والد کا نام','Groom’s family name':'دولہا کا خاندانی نام','Event type':'تقریب کی قسم','Wedding date':'تاریخ','Starting time':'آغاز کا وقت','Ending time':'اختتام کا وقت','Venue name':'مقام کا نام','Complete venue address':'مقام کا مکمل پتہ','Google Maps link (optional)':'گوگل میپس لنک (اختیاری)','Host family names':'میزبان خاندان کے نام','Special invitation message':'خصوصی دعوتی پیغام','RSVP contact number':'رابطہ نمبر','Additional notes':'اضافی نوٹس','Label above bride’s name (optional)':'دلہن کے نام کے اوپر عنوان (اختیاری)','Bride’s name for this event (optional)':'اس تقریب کے لیے دلہن کا نام (اختیاری)','Label above groom’s name (optional)':'دولہا کے نام کے اوپر عنوان (اختیاری)','Groom’s name for this event (optional)':'اس تقریب کے لیے دولہا کا نام (اختیاری)','+ Add event':'+ تقریب شامل کریں','Remove this event':'یہ تقریب ہٹائیں','Nikah':'نکاح','Mehndi':'مہندی','Barat':'بارات','Walima':'ولیمہ','Engagement':'منگنی','English heading font':'انگریزی عنوان فونٹ','English names font':'انگریزی ناموں کا فونٹ','Urdu font':'اردو فونٹ','Card size':'کارڈ کا سائز','A5 portrait':'A5 عمودی','Square':'چوکور','Story 9:16':'اسٹوری 9:16','Landscape':'افقی','Frame layout':'فریم کا انداز','Classic':'کلاسک','Arch':'محراب','Rounded':'گول کنارے','Double inset':'دوہرا فریم','Wedding artwork':'شادی کی آرٹ ورک','Text colour':'تحریر کا رنگ','Accent colour':'نمایاں رنگ','Couple photo (optional)':'جوڑے کی تصویر (اختیاری)','Background photo (optional)':'پس منظر کی تصویر (اختیاری)','Font size':'فونٹ سائز','Text alignment':'تحریر کی ترتیب','Center':'درمیان','Left':'بائیں','Right':'دائیں','Background colour':'پس منظر کا رنگ','Reset':'ری سیٹ','Border & corner ornaments':'بارڈر اور کونوں کی سجاوٹ','Bismillah calligraphy':'بسم اللہ خطاطی','Monogram':'مونوگرام','Edit text directly on the card':'کارڈ پر براہِ راست تحریر ایڈٹ کریں','Black & white':'سیاہ و سفید','My styles':'میرے ڈیزائن','Save current':'موجودہ محفوظ کریں'};
+function applyUI(){const u=S.ui=='ur';document.body.classList.toggle('u',u);document.body.dir=u?'rtl':'ltr';const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.closest('#card,script,#toast')||!n.nodeValue.trim())continue;const o=n.__o||(n.__o=n.nodeValue),k=o.trim();n.nodeValue=u&&UR[k]?o.replace(k,UR[k]):o}}
+const EF=['Cormorant Garamond','Playfair Display','Great Vibes','Allura','Alex Brush','Parisienne','Pinyon Script','Tangerine','Dancing Script','Sacramento','Italiana','Cinzel','Cinzel Decorative','Marcellus','Bodoni Moda','Libre Baskerville','Lora','Montserrat','Josefin Sans','Petit Formal Script'];
+const UF=['Noto Nastaliq Urdu','Gulzar','Noto Naskh Arabic','Amiri','Scheherazade New','Lateef','Aref Ruqaa','Reem Kufi','Harmattan','Cairo','Tajawal','El Messiri','Markazi Text','Mirza','Katibeh','Lalezar','Changa','Noto Kufi Arabic','Vazirmatn','Almarai'];
+const ART=['None',['Islamic star','<path d="M20 2l5 9 10-3-3 10 9 5-9 5 3 10-10-3-5 9-5-9-10 3 3-10-9-5 9-5-3-10 10 3z"/>',1],['Floral','<circle cx="20" cy="20" r="3"/><circle cx="20" cy="11" r="5"/><circle cx="20" cy="29" r="5"/><circle cx="11" cy="20" r="5"/><circle cx="29" cy="20" r="5"/>',1],['Mandala','<circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="9"/><path d="M20 4v32M4 20h32M9 9l22 22M31 9L9 31"/>',1],['Paisley','<path d="M20 4c11 0 15 13 6 21s-17 3-14-6 3-15 8-15z"/><circle cx="19" cy="20" r="3"/>',1],['Lattice','<path d="M0 20L20 0l20 20-20 20zM10 20l10-10 10 10-10 10z"/>',1],['Wedding rings','<circle cx="42" cy="100" r="20"/><circle cx="58" cy="100" r="20"/><path d="M50 62l8 10-8 8-8-8z"/>',0,'0 0 100 140'],['Crescent & stars','<path d="M70 20a40 40 0 1 0 0 80a32 32 0 1 1 0-80z"/><path d="M80 55l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/>',0,'0 0 100 120'],['Lantern','<path d="M50 5v15M35 20h30l8 30-8 40H35l-8-40zM40 20v70M60 20v70M30 50h40M42 90h16v10H42z"/>',0,'0 0 100 110'],['Mughal arch','<path d="M8 138V60Q8 25 50 4Q92 25 92 60v78"/><path d="M20 138V64Q20 36 50 20Q80 36 80 64v74"/>',0,'0 0 100 140']];
+const opt=(a,v)=>a.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('');
+const h6=c=>c.length==4?'#'+[...c.slice(1)].map(x=>x+x).join(''):c;
+function art(a){if(!S.art)return'';const x=ART[S.art],s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x[3]||'0 0 40 40'}" fill="none" stroke="${a}" stroke-width="${x[2]?1:1.6}">${x[1]}</svg>`;return `<div style="position:absolute;inset:0;opacity:${x[2]?.3:.45};background:url('data:image/svg+xml,${encodeURIComponent(s)}') ${x[2]?'0 0/9cqw':'center bottom/70% no-repeat'}"></div>`}
+const F=[
+[0,'bn','Bride’s full name'],[0,'bf','Bride’s father’s name'],[0,'bfam','Bride’s family name'],
+[0,'gn','Groom’s full name'],[0,'gf','Groom’s father’s name'],[0,'gfam','Groom’s family name'],
+[1,'ev','Event type','sel'],[1,'bcat','Label above bride’s name (optional)'],[1,'bn','Bride’s name for this event (optional)'],[1,'gcat','Label above groom’s name (optional)'],[1,'gn','Groom’s name for this event (optional)'],[1,'date','Wedding date','date'],[1,'start','Starting time','time'],[1,'end','Ending time','time'],
+[1,'venue','Venue name'],[1,'addr','Complete venue address'],[1,'map','Google Maps link (optional)'],
+[2,'host','Host family names'],[2,'msg','Special invitation message','ta'],[2,'rsvp','RSVP contact number'],[2,'notes','Additional notes','ta']];
+let S={step:0,lang:'en',tpl:0,bg:'',ef:'',nf:'',uf:'',tc:'',ac:'',art:0,lay:0,ar:1.414,ph:'',bi:'',fs:100,evs:[{ev:'Nikah',date:'2027-02-14',start:'18:00',end:'22:00',venue:'Grand Pearl Banquet',addr:'Bosan Road, Multan',map:'',bcat:'',gcat:'',bn:'',gn:''}],cur:0,cs:[],ui:'en',bw:false,al:'center',orn:true,cal:true,mono:true,edit:false,
+d:{bn:'Ayesha',bf:'Mr. Tariq Mehmood',bfam:'Mehmood Family',gn:'Hassan',gf:'Mr. Imran Sheikh',gfam:'Sheikh Family',ev:'Nikah',date:'2027-02-14',start:'18:00',end:'22:00',venue:'Grand Pearl Banquet',addr:'Bosan Road, Multan',map:'',host:'',msg:'',rsvp:'0300-1234567',notes:''}};
+try{const s=JSON.parse(localStorage.getItem('scs')||'null');if(s)S=Object.assign(S,s,{step:0,back:false})}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem('scs',JSON.stringify(Object.assign({},S,{ph:'',bi:''})))}catch(e){}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+function dt(loc){const d=D();if(!d.date)return'';const x=new Date(d.date+'T00:00');
+return x.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function tm(t,u){if(!t)return'';const[h,m]=t.split(':');const H=+h%12||12;return H+':'+m+(+h<12?(u?' صبح':' AM'):(u?' شام':' PM'))}
+function block(u){const d=D(),i=x=>esc(x);
+const ev=u?EU[d.ev]:d.ev;const times=d.start?(u?'وقت: ':'Time: ')+tm(d.start,u)+(d.end?' – '+tm(d.end,u):''):'';
+return `<div dir="${u?'rtl':'ltr'}" class="${u?'ur':'en'}">
+<p class="sm">${u?'بسم اللہ الرحمن الرحیم':'Bismillah ir-Rahman ir-Rahim'}</p>
+<p>${u?'آپ کو نہایت خوشی کے ساتھ دعوت دی جاتی ہے':'With great joy, you are cordially invited'}</p>
+${d.host?`<p class="sm">${i(d.host)}</p>`:''}
+<p class="sm">${u?`تقریبِ ${ev} میں`:`to the ${i(ev)} celebration of`}</p>
+${d.bcat?`<p class="sm">${i(d.bcat)}</p>`:''}<div class="nm">${i(d.bn)}</div><p class="sm">${u?'صاحبزادی':'Daughter of'} ${i(d.bf)} ${i(d.bfam)}</p>
+<div class="sep"></div>
+${d.gcat?`<p class="sm">${i(d.gcat)}</p>`:''}<div class="nm">${i(d.gn)}</div><p class="sm">${u?'صاحبزادہ':'Son of'} ${i(d.gf)} ${i(d.gfam)}</p>
+<div class="sep"></div>
+<p>${u?'بروز ':''}${esc(dt(u?'ur-PK':'en-GB'))}</p>
+<p class="sm">${esc(times)}</p>
+<p>${u?'مقام: ':''}${i(d.venue)}</p><p class="sm">${i(d.addr)}</p>
+${d.map?`<p class="sm">📍 ${i(d.map)}</p>`:''}
+${d.msg?`<p>${i(d.msg)}</p>`:''}
+<p>${u?'آپ کی تشریف آوری ہمارے لیے باعثِ مسرت ہوگی':'Your presence will be a source of joy for us'}</p>
+${d.rsvp?`<p class="sm">${u?'رابطہ برائے تصدیق':'RSVP'}: ${i(d.rsvp)}</p>`:''}${d.notes?`<p class="sm">${i(d.notes)}</p>`:''}</div>`}
+function render(){const t=T[S.tpl].slice(),c=$('card');if(S.tc)t[2]=S.tc;if(S.ac)t[3]=S.ac;const a=t[3];
+c.style.cssText=`background:${S.bg||t[1]};${S.bi?`background:url("${S.bi}") center/cover;`:''}color:${t[2]};text-align:${S.al};font-size:${S.fs/100*2.6}cqw;aspect-ratio:1/${S.ar};filter:${S.bw?'grayscale(1) contrast(1.1)':'none'};--hf:'${S.ef||t[5]}';--nf:'${S.nf||t[6]}';--uf:'${S.uf||'Noto Nastaliq Urdu'}';--ul:${/Nastaliq|Gulzar/.test(S.uf||'Nastaliq')?2.1:1.7}`;
+const ini=(S.d.bn[0]||'')+'&amp;'+(S.d.gn[0]||'');
+c.innerHTML=art(a)+(S.orn?`<div class="fr" style="border:.7cqw ${t[4]} ${a};border-radius:${['1cqw','30cqw 30cqw 2cqw 2cqw','7cqw','1cqw'][S.lay]}"></div>${S.lay==3?`<div class="fr" style="inset:6cqw;border:.25cqw solid ${a}"></div>`:''}`+['top:5cqw;left:5cqw','top:5cqw;right:5cqw','bottom:5cqw;left:5cqw','bottom:5cqw;right:5cqw'].map(p=>`<span class="cn" style="${p};color:${a}">${t[7]}</span>`).join(''):'')+
+`<div class="in" contenteditable="${S.edit}">${S.ph?`<img src="${S.ph}" style="width:24cqw;height:24cqw;object-fit:cover;border-radius:50%;border:.7cqw solid ${a}">`:''}${S.cal&&S.lang!='en'?`<div class="cal" style="color:${a}">﷽</div>`:''}${S.mono?`<span class="mono" style="color:${a}">${esc(ini).replace('&amp;amp;','&amp;')}</span>`:''}
+${S.back?back(a):''}${!S.back&&S.lang!='en'?block(true):''}${!S.back&&S.lang=='bi'?`<div class="sep" style="background:${a}"></div>`:''}${!S.back&&S.lang!='ur'?block(false):''}</div>`;$('evt').innerHTML=S.evs.length>1?S.evs.map((e,i)=>`<button class="btn sm ${i==S.cur?'':'alt'}" data-e="${i}">${i+1}. ${S.ui=='ur'?EU[e.ev]:e.ev}</button>`).join(''):'';save()}
+function ctrl(){
+const f=$('form');f.innerHTML='';
+document.querySelectorAll('#tabs button').forEach((b,i)=>b.classList.toggle('on',i==S.step));
+if(S.step==0){f.innerHTML=`<label>Invitation language</label><select id="lang"><option value="en">English</option><option value="ur">اردو (Urdu)</option><option value="bi">Bilingual Urdu + English</option></select>`;$('lang').value=S.lang;$('lang').oninput=e=>{S.lang=e.target.value;render()}}
+if(S.step==1){f.innerHTML='<div class="row"><button class="btn sm" id="addev">+ Add event</button><button class="btn sm alt" id="delev">Remove this event</button></div>';$('addev').onclick=()=>{const c=S.evs[S.cur];S.evs.push({ev:'Mehndi',date:'',start:'',end:'',venue:c.venue,addr:c.addr,map:'',bcat:'',gcat:'',bn:'',gn:''});S.cur=S.evs.length-1;render();ctrl()};$('delev').onclick=()=>{if(S.evs.length>1){S.evs.splice(S.cur,1);S.cur=0;render();ctrl()}}}
+F.filter(x=>x[0]==S.step).forEach(([,k,l,ty])=>{
+let h;if(ty=='sel')h=`<select id="f_${k}">${Object.keys(EU).map(e=>`<option value="${e}">${e}</option>`).join('')}</select>`;
+else if(ty=='ta')h=`<textarea id="f_${k}" rows="2"></textarea>`;else h=`<input id="f_${k}" type="${ty||'text'}">`;
+f.insertAdjacentHTML('beforeend',`<label>${l}</label>${h}`);const el=$('f_'+k);const o=S.step==1?S.evs[S.cur]:S.d;el.value=o[k]||'';el.oninput=e=>{o[k]=e.target.value;render()}});
+if(S.step==3){f.innerHTML=`<div class="tg">${T.map((t,i)=>`<button data-i="${i}" class="${i==S.tpl?'on':''}" style="background:${t[1]};color:${t[2]}">${t[7]}<br>${t[0]}</button>`).join('')}</div>
+<label>English heading font</label><select id="ef">${opt(EF,S.ef||T[S.tpl][5])}</select>
+<label>English names font</label><select id="nf">${opt(EF,S.nf||T[S.tpl][6])}</select>
+<label>Urdu font</label><select id="uf">${opt(UF,S.uf||UF[0])}</select>
+<label>Card size</label><select id="ar"><option value="1.414">A5 portrait</option><option value="1">Square</option><option value="1.778">Story 9:16</option><option value="0.707">Landscape</option></select>
+<label>Frame layout</label><select id="lay"><option value="0">Classic</option><option value="1">Arch</option><option value="2">Rounded</option><option value="3">Double inset</option></select>
+<label>Wedding artwork</label><select id="art">${ART.map((x,i)=>`<option value="${i}">${i?x[0]:x}</option>`).join('')}</select>
+<div class="row"><div><label>Text colour</label><input type="color" id="tc" value="${h6(S.tc||T[S.tpl][2])}"></div><div><label>Accent colour</label><input type="color" id="ac" value="${h6(S.ac||T[S.tpl][3])}"></div></div>
+<label>Couple photo (optional)</label><input type="file" id="ph" accept="image/*">
+<label>Background photo (optional)</label><input type="file" id="bi" accept="image/*">
+<label>Font size</label><input type="range" id="fs" min="70" max="140" value="${S.fs}">
+<label>Text alignment</label><select id="al"><option value="center">Center</option><option value="left">Left</option><option value="right">Right</option></select>
+<div class="row"><div><label>Background colour</label><input type="color" id="bgc" value="#ffffff"></div><button class="btn sm alt" id="bgr">Reset</button></div>
+<label><input type="checkbox" id="orn" ${S.orn?'checked':''} style="width:auto"> Border &amp; corner ornaments</label>
+<label><input type="checkbox" id="cal" ${S.cal?'checked':''} style="width:auto"> Bismillah calligraphy</label>
+<label><input type="checkbox" id="mono" ${S.mono?'checked':''} style="width:auto"> Monogram</label>
+<label><input type="checkbox" id="ed" ${S.edit?'checked':''} style="width:auto"> Edit text directly on the card</label>
+<label><input type="checkbox" id="bw" ${S.bw?'checked':''} style="width:auto"> Black & white</label>
+<label>My styles</label><div class="row"><input id="csn" placeholder="Style name"><button class="btn sm" id="css">Save current</button></div><div class="tg" id="csl"></div>`;
+f.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>{S.tpl=+b.dataset.i;S.bg=S.tc=S.ac=S.ef=S.nf='';S.lay=S.tpl==8?1:S.tpl>19?S.tpl%4:0;render();ctrl()});
+$('fs').oninput=e=>{S.fs=+e.target.value;render()};$('ar').value=S.ar;$('lay').value=S.lay;$('art').value=S.art;
+['ef','nf','uf'].forEach(k=>$(k).onchange=e=>{S[k]=e.target.value;render()});
+['ar','lay','art'].forEach(k=>$(k).onchange=e=>{S[k]=+e.target.value;render()});
+['tc','ac'].forEach(k=>$(k).oninput=e=>{S[k]=e.target.value;render()});
+['ph','bi'].forEach(k=>$(k).onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{S[k]=r.result;render()};r.readAsDataURL(f)});$('al').value=S.al;$('al').oninput=e=>{S.al=e.target.value;render()};
+$('bgc').oninput=e=>{S.bg=e.target.value;S.bi='';render()};$('bgr').onclick=()=>{S.bg=S.bi='';render()};
+[['orn','orn'],['cal','cal'],['mono','mono'],['ed','edit'],['bw','bw']].forEach(([i,k])=>$(i).onchange=e=>{S[k]=e.target.checked;render()});
+$('csl').innerHTML=S.cs.map((c,i)=>`<button data-c="${i}" style="background:${c.bg||T[c.tpl][1]};color:${c.tc||T[c.tpl][2]}">★ ${esc(c.n)}</button>`).join('');
+$('csl').onclick=e=>{const b=e.target.closest('button');if(b){Object.assign(S,S.cs[+b.dataset.c]);render();ctrl()}};
+$('css').onclick=()=>{const n=$('csn').value.trim()||('My style '+(S.cs.length+1));S.cs.push({n,tpl:S.tpl,bg:S.bg,tc:S.tc,ac:S.ac,ef:S.ef,nf:S.nf,uf:S.uf,lay:S.lay,art:S.art,bw:S.bw,al:S.al,orn:S.orn});render();ctrl();toast('Saved')}}
+$('prev').style.visibility=S.step?'visible':'hidden';$('next').style.visibility=S.step<3?'visible':'hidden';applyUI()}
+$('tabs').innerHTML=STEPS.map((s,i)=>`<button data-i="${i}">${i+1}. ${s}</button>`).join('');
+$('tabs').onclick=e=>{if(e.target.dataset.i){S.step=+e.target.dataset.i;ctrl()}};
+$('prev').onclick=()=>{S.step--;ctrl()};$('next').onclick=()=>{S.step++;ctrl()};
+$('th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()=='#0d1f1a';r.dataset.theme=d?'light':'dark'};
+async function blob(scale){await document.fonts.ready;const el=$('card');
+try{return await htmlToImage.toBlob(el,{pixelRatio:scale,cacheBust:true})}catch(e){return await htmlToImage.toBlob(el,{pixelRatio:scale,skipFonts:true})}}
+async function save2(name,data){try{const d=await claude.use('downloads');if(!d){toast('Downloads unavailable in this view');return}await d.save({filename:name,data});}catch(e){if(e&&e.code!='declined')toast('Could not save file')}}
+async function pdf(scale,name){const b=await blob(scale);const u=await new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.readAsDataURL(b)});
+const r=S.ar,p=new window.jspdf.jsPDF({unit:'mm',format:[148,148*r],orientation:r<1?'l':'p'});p.addImage(u,'PNG',0,0,148,148*r);return p.output('blob')}
+async function run(fn){toast('Preparing…');try{await fn();}catch(e){toast('Export failed, try again')}}
+$('bpng').onclick=()=>run(async()=>save2('wedding-card.png',await blob(3)));
+$('bpdf').onclick=()=>run(async()=>save2('wedding-card.pdf',await pdf(3)));
+$('bprint').onclick=()=>run(async()=>save2('wedding-card-print-ready.pdf',await pdf(5)));
+function txt(){const d=S.d;return `${S.lang=='en'?'':'بسم اللہ الرحمن الرحیم\nآپ کو نہایت خوشی کے ساتھ دعوت دی جاتی ہے\n'}${d.ev}: ${d.bn} (${d.bf} ${d.bfam}) & ${d.gn} (${d.gf} ${d.gfam})\n${dt('en-GB')}, ${tm(d.start)}${d.end?' – '+tm(d.end):''}\n${d.venue}, ${d.addr}\n${d.map}\n${d.msg}\nRSVP: ${d.rsvp}`.replace(/\n+/g,'\n').trim()}
+$('bwa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(txt()),'_blank','noopener');
+$('bcopy').onclick=async()=>{try{await navigator.clipboard.writeText(txt());toast('Invitation text copied')}catch(e){toast('Copy not allowed here')}};
+$('evt').onclick=e=>{const i=e.target.dataset.e;if(i!=null){S.cur=+i;render();if(S.step==1)ctrl()}};
+$('ui').onclick=()=>{S.ui=S.ui=='ur'?'en':'ur';S.lang=S.ui;render();ctrl()};
+$('bflip').onclick=()=>{S.back=!S.back;render()};
+$('clr').onclick=()=>{try{localStorage.removeItem('scs')}catch(e){}location.reload()};
+$('ball').onclick=()=>run(async()=>{const k=S.cur,r=S.ar,p=new window.jspdf.jsPDF({unit:'mm',format:[148,148*r],orientation:r<1?'l':'p'});for(let i=0;i<S.evs.length;i++){S.cur=i;render();await new Promise(x=>setTimeout(x,200));const b=await blob(3),u=await new Promise(x=>{const f=new FileReader;f.onload=()=>x(f.result);f.readAsDataURL(b)});if(i)p.addPage();p.addImage(u,'PNG',0,0,148,148*r)}S.cur=k;render();save2('wedding-cards-all-events.pdf',p.output('blob'))});
+$('gal').innerHTML=T.map((t,i)=>`<button data-i="${i}" style="background:${t[1]};color:${t[2]}">${t[7]}<br>${t[0]}</button>`).join('');
+$('gal').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tpl=+b.dataset.i;S.bg=S.tc=S.ac=S.ef=S.nf='';S.lay=S.tpl==8?1:S.tpl>19?S.tpl%4:0;S.step=3;render();ctrl();$('build').scrollIntoView()};
+render();ctrl();
 </script>
 </body>
 </html>
